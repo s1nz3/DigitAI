@@ -24,3 +24,6 @@ node_modules/
 out/
 dist/
 build/
+# Local experiment data
+experiments/test_images/
+experiments/results/preprocessing_preview.png
