@@ -41,6 +41,11 @@ async def predict(file: UploadFile = File(...)):
 
     try:
         image_tensor = preprocess_image(image_bytes)
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
     except (UnidentifiedImageError, OSError):
         raise HTTPException(
             status_code=400,
